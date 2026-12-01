@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass = 'com.freefire.game.obb.headshot.Engine'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['../src', 'src']
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.15.0'
+    implementation 'org.joml:joml:1.10.9'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
